@@ -12,6 +12,7 @@ jobs:
 
     permissions:
       contents: read
+      packages: read
 
     env:
       ARTIFACT_BASE_NAME: gestion-compte
@@ -32,6 +33,9 @@ jobs:
 
       - name: Generate sources and run tests
         run: ./gradlew clean build
+        env:
+          PACKAGES_READ_USERNAME: ${{ vars.PACKAGES_READ_USERNAME || github.actor }}
+          GITHUB_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN || github.token }}
 
       - name: Build artifact timestamp
         id: artifact-name
